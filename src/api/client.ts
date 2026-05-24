@@ -1,6 +1,7 @@
 import axios from "axios"
+import type { Order, RevenueStats } from "../types"
 
-const api = axios.create({
+export const api = axios.create({
     baseURL: import.meta.env.VITE_API_URL || "http://localhost:8000",
 })
 
@@ -17,4 +18,3 @@ export const updateStatus = (id: number, status: string) =>
 export const getStats = () =>
     api.get<RevenueStats>("/orders/stats/revenue").then(r => r.data)
 
-import type { Order, RevenueStats } from "../types"

@@ -9,9 +9,19 @@ export default function Dashboard() {
     const [orders, setOrders] = useState<Order[]>([])
 
     const fetchData = async () => {
-        const [s, o] = await Promise.all([getStats(), getOrders()])
-        setStats(s)
-        setOrders(o)
+        try {
+            const s = await getStats()
+            setStats(s)
+        } catch (error) {
+            console.error("❌ Failed to fetch revenue stats from API:", error)
+        }
+
+        try {
+            const o = await getOrders()
+            setOrders(o)
+        } catch (error) {
+            console.error("❌ Failed to fetch orders from API:", error)
+        }
     }
 
     useEffect(() => {
